@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <div><h1>Login</h1></div>
+        <input type="text" id="login" placeholder="Informe seu Login">
+        <input type="text" id="senha" placeholder="Senha">
+        <button type="button" onclick="valida_login()">Entrar</button>
+        <div id="resultado" ></div>
+       
+        <script>
+
+            function valida_login() {
+                let cont = 1;
+                const loginv = document.getElementById("login").value;
+                const senhav = document.getElementById("senha").value;
+                
+
+                do {
+                    if (loginv == "admin" && senhav =="qwerty"){
+                        alert("Autenticado!");
+                           
+                    }else{
+                            
+                        document.getElementById("resultado").innerHTML = "Login Inválido,resta número de chances " + cont;
+                        
+                    }
+                    cont++;   
+                    alert("Login Bloqueado")
+                }
+                while (cont <= 3);
+            }
+            
+      
+        </script>
+    </body>
+</html>
